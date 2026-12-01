@@ -1,0 +1,4 @@
+interface:
+  display_name: "Handoff · 会话交接"
+  short_description: "生成会话交接文档，保留任务进度、决策原因、排查路径与下一步行动"
+  default_prompt: "使用 $handoff 为当前任务生成简洁完整的交接文档，供新会话或其他 Agent 接管。"
