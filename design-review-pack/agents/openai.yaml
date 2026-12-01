@@ -1,0 +1,4 @@
+interface:
+  display_name: "评审方案与 Wiki 套件标准"
+  short_description: "实证取证、决策问答前置，制作评审报告与 01~05 Wiki 详细设计文档套件并校验一致性"
+  default_prompt: "使用 $design-review-pack 先做代码与基线实证摸底，列出关键架构决策和 04/05 缺失资料向我确认，拍板后再产出评审报告与 01~05 Wiki 文档套件。"

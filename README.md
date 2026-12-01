@@ -2,7 +2,7 @@
 
 面向 Windows 开发环境的个人 Codex skills 集合。每个目录独立提供 `SKILL.md`，按需要附带脚本、参考资料、模板和测试。
 
-仓库维护以下 **14 个个人 skill**；本机 `.system/` 中的系统 skills 不纳入版本控制。其中 `grilling` 与 `arena` 是 `grill-me`、`interrogate` 的运行依赖，随对应 skill 一并收录。
+仓库维护以下 **15 个个人 skill**；本机 `.system/` 中的系统 skills 不纳入版本控制。其中 `grilling` 与 `arena` 是 `grill-me`、`interrogate` 的运行依赖，随对应 skill 一并收录。
 
 ## 技能总览
 
@@ -11,6 +11,7 @@
 | [anthropic-to-openai-bridge](anthropic-to-openai-bridge/SKILL.md) | 将 Anthropic Messages 上游接入使用 OpenAI Chat Completions 的 WorkBuddy，提供代理部署和排障流程 | 固定版本协议转换、工具调用双向映射、流式处理、进程身份复核、诊断转储默认关闭 |
 | [codex-claude-delivery](codex-claude-delivery/SKILL.md) | 用户明确要求协作时，由 Codex 规划和独立验收，本机 Claude Code 执行与返修 | 可检查的任务单、业务概念资料、执行权限边界、返修停止条件、逐项验收证据 |
 | [codex-deepseek-setup](codex-deepseek-setup/SKILL.md) | 在 Windows Codex 桌面端或 CLI 中配置 DeepSeek，处理模型目录、认证、连接测试与回滚 | 配置和认证分别备份、按实际版本核对参数、四层验证、双配置隔离 |
+| [design-review-pack](design-review-pack/SKILL.md) | 制作软件改造的综合设计评审报告与 `01~05` Wiki 详细设计文档套件，并维护多文档口径一致 | 实证先行、成稿前问答拍板、`04/05` 必选与缺资料先问、评审与实施职责隔离、陈旧术语硬校验、可选 MDD 附录 |
 | [windows-vpn-routes](windows-vpn-routes/SKILL.md) | VPN 开启时诊断指定服务的选路，配置、验证和回滚 IPv4 永久直连路由 | 只读取证、甄别伪造响应、物理路径预验证、最小 `/32` 路由、临时验证后持久化、精确回滚、区分网络与业务授权 |
 | [handoff](handoff/SKILL.md) | 将当前任务压缩为可供新会话或其他 Agent 接管的交接文档 | 五段固定结构、区分已验证与推测、变更归属标注、只读检查不执行提交 |
 | [in-your-own-words](in-your-own-words/SKILL.md) | 动手前复述目标、问题、成功标准，请用户纠正后再开始 | 三段式复述、明说与推断分开标注、不提方案不先执行 |
@@ -96,7 +97,19 @@ WorkBuddy → OpenAI Chat Completions → 本地 LiteLLM 代理 → Anthropic Me
 
 持久路由不会自动跟随 DNS、网关或接口变化。IPv6 和重启后的效果需要分别验证。
 
-## 5. 会话交接（handoff）
+## 5. 评审方案与 Wiki 文档套件制作（design-review-pack）
+
+**适用场景：** 存量复杂系统或核心模块改造前，需要产出可上会评审的综合设计评审报告与 `01~05` Wiki 详细设计分册（模型、公共处理、详细设计、生产配置升级、只读排查 SQL）。
+
+设计亮点：
+
+- **实证摸底先于成稿。** 先查真实代码链、框架持久化/锁行为与基线配置，禁止编造表名、类名或线上统计。
+- **核心决策问答前置。** 在写终稿前逐项拍板新旧隔离、原生复用、正逆向闭环与最小改动面取舍。
+- **`04`/`05` 必选且缺资料先问。** 生产配置升级方案与只读排查 SQL 每次必选；缺少分库统计或表口径时先向用户发问，不臆造数据。
+- **职责分离与跨文档防漂移。** 评审文档只同步方案与决策台账，不替代实施计划；每次变更后扫描陈旧术语、零改动清单与双表冲突。
+- **通用主流程 + 可选领域附录。** 主流程面向通用软件评审，低代码/元数据/多租户 MDD 类实战模式收敛在按需加载的附录中。
+
+## 6. 会话交接（handoff）
 
 **适用场景：** 长任务接近上下文限制、需要分段执行或移交其他 Agent 时准备交接，或用户明确要求 /handoff。
 
@@ -108,7 +121,7 @@ WorkBuddy → OpenAI Chat Completions → 本地 LiteLLM 代理 → Anthropic Me
 - **只读不执行。** 仅用 `git status` / `git diff` 检查工作区，不为交接做提交、清理或部署。
 - **下一步可执行。** 从哪个文件、函数或命令入手，预期结果和验证方式写明。
 
-## 6. 理解确认（in-your-own-words）
+## 7. 理解确认（in-your-own-words）
 
 **适用场景：** 需求模糊或风险较高的任务开工前，先复述理解请用户纠正。
 
@@ -119,7 +132,7 @@ WorkBuddy → OpenAI Chat Completions → 本地 LiteLLM 代理 → Anthropic Me
 - **不提方案不先执行。** 复述轮只做复述；方案会吸走反馈，污染对理解的纠正。
 - **矛盾直接指出。** 需求自相矛盾或有缺口时指出并问，不自行脑补填平。
 
-## 7. 变更计划（write-plan）
+## 8. 变更计划（write-plan）
 
 **适用场景：** 理解经 in-your-own-words 确认后、动手改代码之前，把理解落成计划文档。
 
@@ -131,7 +144,7 @@ WorkBuddy → OpenAI Chat Completions → 本地 LiteLLM 代理 → Anthropic Me
 - **执行接口。** 执行 agent 只读这份文档即可开工，不依赖本会话记忆；发现计划不成立时停下回报，不自行扩大范围。
 - **只写不实现。** 产出是文档，不含代码修改。
 
-## 8. 渐进设计（design-first）
+## 9. 渐进设计（design-first）
 
 **适用场景：** 新功能、重大重构或模块设计，用户说"先想清楚再写"、"设计一下"。
 
@@ -143,7 +156,7 @@ WorkBuddy → OpenAI Chat Completions → 本地 LiteLLM 代理 → Anthropic Me
 - **零实现规则。** Level 5 批准前不写函数体；反模式表覆盖层级坍塌、范围蔓延、镀金、静默推进等。
 - **附参考资料。** `references/methodology-detail.md` 提供各级好/差输出示例、时序图记法和契约定义模式。
 
-## 9. 追问（grill-me / grilling）
+## 10. 追问（grill-me / grilling）
 
 **适用场景：** 用户想压力测试一个计划、决策或想法，或使用任何 grill 触发词。
 
@@ -156,7 +169,7 @@ WorkBuddy → OpenAI Chat Completions → 本地 LiteLLM 代理 → Anthropic Me
 
 grill-me 是手动入口（`disable-model-invocation`），实际逻辑在 grilling，两者需一起安装。
 
-## 10. 对抗审查（interrogate）
+## 11. 对抗审查（interrogate）
 
 **适用场景：** "interrogate"、"adversarial review"、"challenge this"、"stress test this code"、"tear this apart" 等对抗性审查请求。
 
@@ -169,7 +182,7 @@ grill-me 是手动入口（`disable-model-invocation`），实际逻辑在 grill
 
 执行复用 **arena** 的 Phase A/B/F 分发与验证流程，意图复述用 **in-your-own-words**；arena 需一并安装。
 
-## 11. 候选竞技场（arena）
+## 12. 候选竞技场（arena）
 
 **适用场景：** 一次尝试可能锁死错误形状的非平凡产物，用 N 个并行候选竞标。
 
@@ -182,7 +195,7 @@ grill-me 是手动入口（`disable-model-invocation`），实际逻辑在 grill
 
 arena 对 poteto-mode 与 principle-\* 系列 skill 为软引用，缺失时可运行，推理档位选择精度下降。
 
-## 12. 表达重构（reframe / unslop）
+## 13. 表达重构（reframe / unslop）
 
 **适用场景：** reframe 帮操作者获得所建之物的专家词汇；unslop 清除写作中的 AI 痕迹。
 
@@ -208,6 +221,7 @@ unslop 设计亮点：
 使用 anthropic-to-openai-bridge，检查现有桥接代理并验证工具调用。
 使用 codex-claude-delivery，由 Codex 规划验收、Claude Code 执行这个开发任务。
 使用 codex-deepseek-setup，先备份，再检查 DeepSeek 接入配置。
+使用 design-review-pack，先摸底代码并列出关键决策向我确认，再产出评审报告与 01~05 Wiki 文档套件。
 使用 windows-vpn-routes，先只读诊断指定域名在 VPN 下的选路。
 使用 handoff，为当前任务生成交接文档。
 使用 in-your-own-words，复述你对这个需求的理解。
@@ -230,6 +244,7 @@ CodexSkill/
 ├── anthropic-to-openai-bridge/  # 协议桥接、代理脚手架与测试
 ├── codex-claude-delivery/       # 协作流程、任务模板与 CLI 执行脚本
 ├── codex-deepseek-setup/        # provider、认证与回滚流程
+├── design-review-pack/          # 评审报告与 01~05 Wiki 套件标准、模板与同步审计协议
 ├── windows-vpn-routes/          # 路由诊断脚本与变更工作流
 ├── handoff/                     # 会话交接文档生成
 ├── in-your-own-words/           # 动手前的理解复述确认
